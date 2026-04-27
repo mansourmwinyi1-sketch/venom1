@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MR.MWINYI IT CENTRE - Official</title>
+    <style>
+        /* Mzunguko wa rangi 10 angavu (Dynamic Rainbow) */
+        @keyframes flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(-45deg, #FF5733, #33FF57, #3357FF, #F333FF, #FF3380, #33FFF5, #F5FF33, #FF8333, #8333FF, #33FF83);
+            background-size: 400% 400%;
+            animation: flow 12s ease infinite;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            padding: 25px;
+            text-align: center;
+            border-bottom: 4px solid #fff;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Sehemu ya Logo Yako */
+        .logo-container img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 5px solid #ffd700;
+            object-fit: cover;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+            transition: transform 0.5s;
+        }
+
+        .logo-container img:hover {
+            transform: rotateY(180deg);
+        }
+
+        nav {
+            margin-top: 20px;
+        }
+
+        nav button {
+            background: #ffd700;
+            color: #000;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin: 8px;
+            transition: 0.3s;
+            box-shadow: 2px 5px 10px rgba(0,0,0,0.2);
+        }
+
+        nav button:hover {
+            background: #fff;
+            transform: scale(1.1);
+        }
+
+        .main-container {
+            max-width: 900px;
+            margin: 30px auto;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .page-content { display: none; animation: slideUp 0.6s ease; }
+        .active-page { display: block; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: none;
+            font-size: 16px;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            text-align: center;
+            border-top: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .social-icons img {
+            width: 40px;
+            margin: 10px;
+            filter: drop-shadow(2px 2px 5px rgba(0,0,0,0.3));
+            transition: 0.4s;
+        }
+
+        .social-icons img:hover {
+            transform: translateY(-10px) scale(1.2);
+        }
+
+        .rules-box {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-container">
+        <img src="kld.jpg" alt="my projects">
+        <h1 style="font-size: 2.5em; margin: 10px 0; text-shadow: 3px 3px 6px rgba(0,0,0,0.4);">MR.MWINYI IT CENTRE</h1>
+    </div>
+    <nav>
+        <button onclick="switchPage('home')">Nyumbani</button>
+        <button onclick="adminLogin('list')">Orodha ya Wanachama</button>
+        <button onclick="adminLogin('register')">Sajili Mwanafunzi</button>
+    </nav>
+</header>
+
+<div class="main-container">
+    <div id="home" class="page-content active-page">
+        <h2 style="color: #ffd700;">Dira na Dhamira</h2>
+        <p><strong>Dira:</strong> Kuwa kiongozi wa mabadiliko ya teknolojia Tanzania.</p>
+        <p><strong>Dhamira:</strong> Kutoa ujuzi wa hali ya juu wa IT kwa gharama nafuu na viwango vya kimataifa.</p>
+        
+        <div class="rules-box">
+            <h3 style="color: #33FF57;">📜 Kanuni na Sheria za Kituo</h3>
+            <ul>
+                <li>Uchelewaji wa zaidi ya dakika 15 hauruhusiwi.</li>
+                <li>Mwanafunzi lazima awe na nidhamu ya hali ya juu kwa walimu na wenzake.</li>
+                <li>Vifaa vya kompyuta lazima vitumiwe kwa uangalifu.</li>
+                <li>Malipo ya kozi yanapaswa kukamilika kwa wakati.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="register" class="page-content">
+        <h2 style="color: #33FFF5;">Fomu ya Usajili wa Mwanafunzi</h2>
+        <form onsubmit="event.preventDefault(); alert('Usajili Umekamilika kwa Mafanikio!');">
+            <input type="text" placeholder="Jina Kamili" required>
+            <input type="text" placeholder="Mahali" required>
+            <input type="number" placeholder="Umri" required>
+            <input type="date" required title="Tarehe ya Kuzaliwa">
+            
+            <select required>
+                <option value="">Chagua Kozi</option>
+                <option>Microsoft Word</option>
+                <option>Microsoft Excel</option>
+                <option>Microsoft Publisher</option>
+                <option>HTML & CSS</option>
+                <option>Kutengeneza Web Pages</option>
+            </select>
+
+            <select required>
+                <option value="">Chagua Jinsia</option>
+                <option>Me</option>
+                <option>Ke</option>
+            </select>
+            
+            <input type="text" placeholder="Taifa" required>
+            <button type="submit" style="width: 100%; padding: 15px; background: #33FF57; color: #000; font-weight: bold; border-radius: 10px; border: none; cursor: pointer; margin-top: 10px;">HIFADHI TAARIFA</button>
+        </form>
+    </div>
+
+    <div id="list" class="page-content">
+        <h2 style="color: #F5FF33;">Wanafunzi Waliopo Kwenye Mradi</h2>
+        <table border="1" style="width: 100%; border-collapse: collapse; background: white; color: #000;">
+            <tr style="background: #FF5733; color: #fff;">
+                <th>Jina</th>
+                <th>Kozi</th>
+                <th>Jinsia</th>
+            </tr>
+            <tr>
+                <td>Khadija Ally</td>
+                <td>Microsoft Excel</td>
+                <td>Ke</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<footer>
+    <div class="social-icons">
+        <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+        <img src="https://cdn-icons-png.flaticon.com/512/124/124010.png" alt="Facebook">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="X">
+        <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube">
+    </div>
+    <p>📧 Email: mrmwny@gmail.com | 📞 Simu: 0777164361</p>
+    <p>&copy; 2024 MR.MWINYI IT CENTRE</p>
+</footer>
+
+<script>
+    function switchPage(pageId) {
+        document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active-page'));
+        document.getElementById(pageId).classList.add('active-page');
+    }
+
+    function adminLogin(targetPage) {
+        const adminName = "Mr. Mwinyi";
+        const adminPass = "mr mwny-08";
+
+        let nameInput = prompt("Ingiza Jina la Admin:");
+        let passInput = prompt("Ingiza Password:");
+
+        if (nameInput === adminName && passInput === adminPass) {
+            switchPage(targetPage);
+        } else {
+            alert("Siri imekosewa! Huwezi kuingia.");
+        }
+    }
+</script>
+
+</body>
+</html>
